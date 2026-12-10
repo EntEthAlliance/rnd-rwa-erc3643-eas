@@ -42,3 +42,11 @@ from the **`gh-pages` branch**. Two workflows write to it:
 ## Why this exists
 Foundry tests are valuable for contract safety, but unnecessary for doc/site-only PRs.
 This setup preserves safety while reducing cycle time for publishing and content updates.
+
+---
+
+## Action pinning
+Third-party actions in `ci.yml` (`dorny/paths-filter`, `foundry-rs/foundry-toolchain`)
+are pinned to full commit SHAs, with the release they correspond to in a trailing
+comment (for example `# v3.0.4`). To upgrade one, look up the commit for the new
+release tag and change the SHA and the comment together.
