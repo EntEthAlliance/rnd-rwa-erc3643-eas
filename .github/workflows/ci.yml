@@ -9,10 +9,21 @@ on:
 env:
   FOUNDRY_PROFILE: ci
 
+# Least privilege: jobs only check out the repository and build or test
+# locally, so the workflow token is read-only by default. The changes
+# job additionally reads pull request file lists (see below).
+permissions:
+  contents: read
+
 jobs:
   changes:
     name: Detect changes
     runs-on: ubuntu-latest
+    # paths-filter lists a pull request's changed files through the GitHub
+    # API, which needs pull-requests: read on top of contents: read.
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       contracts: ${{ steps.filter.outputs.contracts }}
       docs_site: ${{ steps.filter.outputs.docs_site }}

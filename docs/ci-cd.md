@@ -23,6 +23,10 @@ If a PR touches any contract-related path (e.g. `contracts/**`, `src/**`, `test/
 - ✅ gas snapshot (PRs)
 - ✅ coverage (pushes to `main` only)
 
+`ci.yml` runs with a read-only workflow token (`permissions: contents: read`).
+Only the change-detection job also gets `pull-requests: read`, which the paths
+filter needs to list a pull request's changed files.
+
 ---
 
 ## Publishing (GitHub Pages)
